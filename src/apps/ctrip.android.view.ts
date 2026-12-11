@@ -5,6 +5,31 @@ export default defineGkdApp({
   name: '携程旅行',
   groups: [
     {
+      key: 0,
+      name: '开屏广告',
+      desc: '点击跳过开屏广告（含「跳过广告」「N 跳过广告」）',
+      matchTime: 15000,
+      actionMaximum: 3,
+      resetMatch: 'app',
+      priorityTime: 15000,
+      rules: [
+        {
+          key: 0,
+          // 用 anyMatches：任一命中即可点，避免 matches 数组被当成「全部同时满足」
+          anyMatches: [
+            '[text*="跳过广告"][visibleToUser=true]',
+            '[text*="跳过"][text.length<12][visibleToUser=true]',
+            '[desc*="跳过广告"][visibleToUser=true]',
+            '[desc*="跳过"][desc.length<12][visibleToUser=true]',
+          ],
+          snapshotUrls: [
+            'https://i.gkd.li/i/13218347',
+            'https://i.gkd.li/i/16335041',
+          ],
+        },
+      ],
+    },
+    {
       key: 1,
       name: '更新提示',
       fastQuery: true,
@@ -24,7 +49,7 @@ export default defineGkdApp({
     {
       key: 2,
       name: '全屏广告-弹窗广告',
-      desc: '点击[x]掉',
+      desc: '点击关闭',
       rules: [
         {
           key: 0,
